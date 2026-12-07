@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDLINE EXHAUST — Knalpot Motor Custom</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #141419;
+      --card: #1a1a22;
+      --border: #2b2b36;
+      --red: #e11d48;
+      --red-hover: #be123c;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --green: #16a34a;
+      --green-hover: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 56px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; font-style: italic; letter-spacing: 0.5px; }
+    .brand-title span { color: var(--red); }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+
+    .nav { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 700; color: #d4d4d8; }
+    .nav a:hover { color: var(--red); }
+
+    .cart-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-btn:hover { border-color: var(--red); }
+    .badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 44px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #131318 0%, #09090b 100%);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .tag-top {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 36px; font-weight: 900; text-transform: uppercase; line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 span { color: var(--red); }
+    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-dark {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-dark:hover { border-color: #52525b; }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .hero-box img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      background: #000;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* SECTION */
+    .section { max-width: 1120px; margin: 0 auto; padding: 40px 20px; }
+    .sec-label { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-size: 26px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .sec-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 22px; }
+
+    /* ALIRAN */
+    .styles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .style-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .style-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: block;
+      background: #101014;
+    }
+    .style-card h3 { font-size: 16px; margin-bottom: 6px; text-transform: uppercase; }
+    .style-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* FILTER & KATALOG */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 210px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-img { position: relative; height: 190px; background: #101014; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid var(--border);
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .price { font-size: 17px; font-weight: 800; color: #fb7185; margin-bottom: 12px; }
+    .card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* CUSTOM FORM */
+    .custom-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .form-col { display: grid; gap: 12px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .btn-wa {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-wa:hover { background: var(--green-hover); }
+
+    /* KERANJANG & MODAL */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .backdrop.show { display: flex; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      z-index: 60;
+    }
+    .drawer.show { display: flex; }
+    .drawer-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+    .drawer-body { padding: 16px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-foot { padding: 16px; border-top: 1px solid var(--border); background: var(--card); }
+    .cart-item { display: flex; gap: 10px; background: var(--card); border: 1px solid var(--border); padding: 10px; border-radius: 8px; align-items: center; }
+    .cart-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; }
+    .qty-box { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-box button { width: 22px; height: 22px; border: none; border-radius: 4px; background: #2c2c38; color: #fff; font-weight: 700; cursor: pointer; }
+
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 520px; width: 100%; overflow: hidden; }
+    .modal img { width: 100%; height: 230px; object-fit: cover; background: #000; }
+    .modal-body { padding: 20px; }
+    .modal-body ul { margin: 10px 0 16px 18px; font-size: 13px; color: #d4d4d8; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      z-index: 80;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner, .custom-box { grid-template-columns: 1fr; }
+      .styles-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 540px) {
+      .styles-grid, .grid, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#beranda" class="brand">
+        <img src="https://i.postimg.cc/8sYcTpzg/logo.jpg" alt="Logo Redline Exhaust">
+        <div>
+          <div class="brand-title"><span>RED</span>LINE EXHAUST</div>
+          <div class="brand-sub">Ride Louder • Go Further</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#beranda">Beranda</a>
+        <a href="#aliran">Aliran</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#custom">Pesan Custom</a>
+      </nav>
+
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>Keranjang</span>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="beranda" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="tag-top">Knalpot Motor Custom Handcrafted</div>
+        <h1>Suara Gahar, <span>Performa Custom</span></h1>
+        <p>
+          <strong>REDLINE EXHAUST</strong> menyediakan knalpot custom, leheran pipa, dan peredam suara untuk motor aliran Chopper, British, Japstyle, dan Cafe Racer dengan pengerjaan rapi.
+        </p>
+        <div class="btn-row">
+          <a href="#katalog" class="btn-red">Lihat Katalog</a>
+          <a href="#custom" class="btn-dark">Konsultasi Custom</a>
+        </div>
+      </div>
+      <div class="hero-box">
+        <img src="https://i.postimg.cc/8sYcTpzg/logo.jpg" alt="Redline Exhaust">
+        <div style="font-weight:800;font-size:15px;">REDLINE EXHAUST</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Silencer, Header / Leheran Pipa & DB Killer</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aliran" class="section">
+    <div class="sec-label">Konsep Motor</div>
+    <h2 class="sec-title">Aliran Custom</h2>
+    <p class="sec-desc">Pilihan racikan knalpot untuk menyesuaikan karakter dan tampilan motor custom Anda.</p>
+    <div class="styles-grid">
+      <div class="style-card">
+        <img src="https://i.postimg.cc/dZcWC72t/chopper.jpg" alt="Motor Chopper">
+        <h3>Chopper</h3>
+        <p>Tampilan pipa lurus dengan karakter suara berat dan tegas untuk konsep rangka custom.</p>
+      </div>
+      <div class="style-card">
+        <img src="https://i.postimg.cc/Q9T4VgTD/british.jpg" alt="Motor British">
+        <h3>British</h3>
+        <p>Gaya klasik seperti W175 dan Royal Enfield dengan karakter suara ngebas bulat.</p>
+      </div>
+      <div class="style-card">
+        <img src="https://i.postimg.cc/LY1Chk1P/japstyle.jpg" alt="Motor Japstyle">
+        <h3>Japstyle</h3>
+        <p>Model megaphone dan cone pendek yang ringkas serta lincah untuk penggunaan harian.</p>
+      </div>
+      <div class="style-card">
+        <img src="https://i.postimg.cc/YGWnjNWh/cafe-racer.jpg" alt="Motor Cafe Racer">
+        <h3>Cafe Racer</h3>
+        <p>Silencer meruncing bernuansa balap klasik dengan aliran gas buang responsif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" class="section" style="padding-top:10px;">
+    <div class="sec-label">Daftar Produk</div>
+    <h2 class="sec-title">Katalog Knalpot & Part</h2>
+    <p class="sec-desc">Klik spesifikasi untuk melihat detail atau tambah ke keranjang untuk order via WhatsApp.</p>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProduk('Semua', this)">Semua</button>
+        <button class="filter-btn" onclick="filterProduk('Japstyle', this)">Japstyle</button>
+        <button class="filter-btn" onclick="filterProduk('British', this)">British</button>
+        <button class="filter-btn" onclick="filterProduk('Cafe Racer', this)">Cafe Racer</button>
+        <button class="filter-btn" onclick="filterProduk('Custom & Part', this)">Custom & Part</button>
+      </div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Cari produk..." oninput="renderProduk()">
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section id="custom" class="section" style="padding-top:10px;">
+    <div class="custom-box">
+      <div>
+        <div class="sec-label">Request Khusus</div>
+        <h2 class="sec-title">Order Knalpot Custom</h2>
+        <p class="sec-desc" style="margin-bottom:0;">
+          Isi detail motor, aliran konsep, dan karakter suara yang Anda inginkan. Pesanan akan langsung terformat ke WhatsApp admin.
+        </p>
+      </div>
+
+      <form class="form-col" onsubmit="kirimCustom(event)">
+        <div class="two-col">
+          <div>
+            <label>Nama Anda</label>
+            <input type="text" id="namaCustom" required placeholder="Contoh: Wildan">
+          </div>
+          <div>
+            <label>Tipe Motor</label>
+            <input type="text" id="motorCustom" required placeholder="Contoh: W175 / Scorpio">
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label>Aliran</label>
+            <select id="aliranCustom">
+              <option>Chopper</option>
+              <option>British</option>
+              <option>Japstyle</option>
+              <option>Cafe Racer</option>
+            </select>
+          </div>
+          <div>
+            <label>Karakter Suara</label>
+            <select id="suaraCustom">
+              <option>Bass Bulat</option>
+              <option>Bass Gahar</option>
+              <option>Free-Flow Blar</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Catatan Tambahan</label>
+          <textarea id="catatanCustom" rows="2" placeholder="Ukuran diameter, model leheran, dll."></textarea>
+        </div>
+        <button type="submit" class="btn-wa">Kirim ke WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    REDLINE EXHAUST — Chopper, British, Japstyle & Cafe Racer • WA: 0857-1225-2561
+  </footer>
+
+  <!-- KERANJANG -->
+  <div class="backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <span>KERANJANG</span>
+      <button onclick="toggleCart(false)" style="background:none;border:none;color:#a1a1aa;font-size:20px;cursor:pointer;">×</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;">
+        <span>Total:</span>
+        <span id="cartTotal" style="color:#fb7185;">Rp 0</span>
+      </div>
+      <button class="btn-wa" onclick="checkoutWA()">Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- MODAL SPESIFIKASI -->
+  <div class="backdrop" id="modalBackdrop" onclick="if(event.target===this) tutupModal()">
+    <div class="modal">
+      <img id="mImg" src="" alt="Produk">
+      <div class="modal-body">
+        <div id="mCat" class="sec-label"></div>
+        <h3 id="mTitle" style="font-size:20px;margin-bottom:4px;"></h3>
+        <div id="mPrice" class="price"></div>
+        <p id="mDesc" style="font-size:13px;color:var(--muted);"></p>
+        <ul id="mSpecs"></ul>
+        <div class="card-btns">
+          <button class="btn-dark" onclick="tutupModal()">Tutup</button>
+          <button class="btn-red" id="mAdd">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const NO_WA = "6285712252561";
+
+    const produk = [
+      {
+        id: 1,
+        nama: "Japstyle M1",
+        kategori: "Japstyle",
+        harga: 650000,
+        img: "https://i.postimg.cc/K4WjmG8k/JAPSTYLE-M1.jpg",
+        desc: "Knalpot custom model Japstyle M1 dengan karakter suara bass bulat dan tampilan klasik.",
+        spek: ["Desain Japstyle M1", "Finishing rapi dan presisi", "Cocok untuk motor custom harian"]
+      },
+      {
+        id: 2,
+        nama: "Japstyle M2",
+        kategori: "Cafe Racer",
+        harga: 720000,
+        img: "https://i.postimg.cc/bJK1ntbC/JAPSTYLE-M2.jpg",
+        desc: "Knalpot model cone/megaphone Japstyle M2 yang pas untuk aliran Japstyle maupun Cafe Racer.",
+        spek: ["Model Japstyle M2", "Karakter suara bertenaga", "Tampilan sporty klasik"]
+      },
+      {
+        id: 3,
+        nama: "Knalpot Pipa Custom",
+        kategori: "Custom & Part",
+        harga: 580000,
+        img: "https://i.postimg.cc/4dh9XxqC/KNALPOT-PIPA-CUSTOM.jpg",
+        desc: "Knalpot pipa custom model lurus minimalis untuk berbagai konsep motor custom.",
+        spek: ["Model pipa custom", "Lekukan presisi", "Mudah dipadukan dengan konsep custom"]
+      },
+      {
+        id: 4,
+        nama: "Knalpot W175 Royal Enfield PNP",
+        kategori: "British",
+        harga: 850000,
+        img: "https://i.postimg.cc/9zk0cmQM/KNALPOT-W175-ROYAL-ENFIELD-PNP.jpg",
+        desc: "Knalpot bergaya British Plug & Play untuk Kawasaki W175 dan Royal Enfield.",
+        spek: ["Tipe PNP W175 & Royal Enfield", "Gaya British klasik", "Pemasangan praktis"]
+      },
+      {
+        id: 5,
+        nama: "Leheran Custom W175",
+        kategori: "British",
+        harga: 420000,
+        img: "https://i.postimg.cc/HjNnTYkm/LEHERAN-CUSTOM-W175.jpg",
+        desc: "Pipa leheran custom khusus W175 dengan sambungan per dan las rapi.",
+        spek: ["Khusus W175", "Sambungan per slip-on", "Las cacing rapi"]
+      },
+      {
+        id: 6,
+        nama: "Leheran Pipa Custom",
+        kategori: "Custom & Part",
+        harga: 380000,
+        img: "https://i.postimg.cc/xqZ89f1T/LEHERAN-PIPA-CUSTOM.jpg",
+        desc: "Pipa leheran custom untuk kebutuhan rakitan knalpot motor custom.",
+        spek: ["Pipa leheran custom", "Siap rakit silencer", "Material kuat"]
+      },
+      {
+        id: 7,
+        nama: "Peredam Suara",
+        kategori: "Custom & Part",
+        harga: 120000,
+        img: "https://i.postimg.cc/jC12RxSR/PEREDAM-SUARA.jpg",
+        desc: "Peredam suara tambahan untuk membantu meredam tingkat kebisingan knalpot.",
+        spek: ["Peredam suara / DB killer", "Membantu meredam suara berlebih", "Mudah dipasang"]
+      }
+    ];
+
+    let kategoriAktif = "Semua";
+    let keranjang = [];
+
+    function rupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function notif(teks) {
+      const el = document.getElementById("toast");
+      el.textContent = teks;
+      el.style.display = "block";
+      clearTimeout(window.tTimer);
+      window.tTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function filterProduk(kat, btn) {
+      kategoriAktif = kat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProduk();
+    }
+
+    function renderProduk() {
+      const cari = document.getElementById("searchInput").value.toLowerCase();
+      const hasil = produk.filter(p => {
+        const cocokKat = kategoriAktif === "Semua" || p.kategori === kategoriAktif;
+        const cocokCari = p.nama.toLowerCase().includes(cari) || p.desc.toLowerCase().includes(cari);
+        return cocokKat && cocokCari;
+      });
+
+      const grid = document.getElementById("productGrid");
+      if (!hasil.length) {
+        grid.innerHTML = `<p style="color:#a1a1aa;grid-column:1/-1;text-align:center;padding:24px;">Produk tidak ditemukan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = hasil.map(p => `
+        <div class="card">
+          <div class="card-img">
+            <img src="${p.img}" alt="${p.nama}">
+            <span class="cat-pill">${p.kategori}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.nama}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="price">${rupiah(p.harga)}</div>
+            <div class="card-btns">
+              <button class="btn-dark" onclick="bukaModal(${p.id})">Spesifikasi</button>
+              <button class="btn-red" onclick="tambahKeranjang(${p.id})">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function bukaModal(id) {
+      const p = produk.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mImg").src = p.img;
+      document.getElementById("mCat").textContent = p.kategori;
+      document.getElementById("mTitle").textContent = p.nama;
+      document.getElementById("mPrice").textContent = rupiah(p.harga);
+      document.getElementById("mDesc").textContent = p.desc;
+      document.getElementById("mSpecs").innerHTML = p.spek.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("mAdd").onclick = () => {
+        tambahKeranjang(p.id);
+        tutupModal();
+      };
+      document.getElementById("modalBackdrop").classList.add("show");
+    }
+
+    function tutupModal() {
+      document.getElementById("modalBackdrop").classList.remove("show");
+    }
+
+    function tambahKeranjang(id) {
+      const p = produk.find(x => x.id === id);
+      const ada = keranjang.find(x => x.id === id);
+      if (ada) ada.qty += 1;
+      else keranjang.push({ ...p, qty: 1 });
+      updateKeranjang();
+      notif(`${p.nama} ditambahkan`);
+    }
+
+    function ubahQty(id, selisih) {
+      const idx = keranjang.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      keranjang[idx].qty += selisih;
+      if (keranjang[idx].qty <= 0) keranjang.splice(idx, 1);
+      updateKeranjang();
+    }
+
+    function updateKeranjang() {
+      const jumlah = keranjang.reduce((a, b) => a + b.qty, 0);
+      const total = keranjang.reduce((a, b) => a + (b.harga * b.qty), 0);
+      document.getElementById("cartCount").textContent = jumlah;
+      document.getElementById("cartTotal").textContent = rupiah(total);
+
+      const list = document.getElementById("cartList");
+      if (!keranjang.length) {
+        list.innerHTML = `<p style="color:#a1a1aa;text-align:center;margin-top:30px;">Keranjang masih kosong.</p>`;
+        return;
+      }
+
+      list.innerHTML = keranjang.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.nama}">
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">${item.nama}</div>
+            <div style="font-size:12px;color:#fb7185;font-weight:700;">${rupiah(item.harga)}</div>
+            <div class="qty-box">
+              <button onclick="ubahQty(${item.id}, -1)">-</button>
+              <span style="font-size:13px;font-weight:700;">${item.qty}</span>
+              <button onclick="ubahQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(buka) {
+      document.getElementById("cartBackdrop").classList.toggle("show", buka);
+      document.getElementById("cartDrawer").classList.toggle("show", buka);
+    }
+
+    function checkoutWA() {
+      if (!keranjang.length) {
+        notif("Pilih produk dulu ya!");
+        return;
+      }
+      const baris = keranjang.map((item, i) => `${i + 1}. ${item.nama} (${item.qty}x) = ${rupiah(item.harga * item.qty)}`).join("\n");
+      const total = rupiah(keranjang.reduce((a, b) => a + (b.harga * b.qty), 0));
+      const pesan = encodeURIComponent(`Halo REDLINE EXHAUST, saya ingin memesan:\n\n${baris}\n\nTotal: ${total}`);
+      window.open(`https://wa.me/${NO_WA}?text=${pesan}`, "_blank");
+    }
+
+    function kirimCustom(e) {
+      e.preventDefault();
+      const nama = document.getElementById("namaCustom").value;
+      const motor = document.getElementById("motorCustom").value;
+      const aliran = document.getElementById("aliranCustom").value;
+      const suara = document.getElementById("suaraCustom").value;
+      const catatan = document.getElementById("catatanCustom").value || "-";
+      const pesan = encodeURIComponent(`Halo REDLINE EXHAUST, saya mau pesan custom:\n\nNama: ${nama}\nMotor: ${motor}\nAliran: ${aliran}\nSuara: ${suara}\nCatatan: ${catatan}`);
+      window.open(`https://wa.me/${NO_WA}?text=${pesan}`, "_blank");
+    }
+
+    renderProduk();
+    updateKeranjang();
+  </script>
+</body>
+</html>
